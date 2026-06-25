@@ -1,0 +1,179 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Color palette -->
+  <Color x:Key="PrimaryColor">#FF2D6CDF</Color>
+  <Color x:Key="PrimaryDark">#FF1E4FA8</Color>
+  <Color x:Key="AccentColor">#FF00C7A7</Color>
+  <Color x:Key="BackgroundColor">#FFF6F8FB</Color>
+  <Color x:Key="CardColor">#FFFBFDFF</Color>
+  <Color x:Key="MutedText">#FF6B7280</Color>
+
+  <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+  <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{StaticResource PrimaryDark}"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+  <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
+  <SolidColorBrush x:Key="CardBrush" Color="{StaticResource CardColor}"/>
+  <SolidColorBrush x:Key="MutedTextBrush" Color="{StaticResource MutedText}"/>
+
+  <!-- Global font -->
+  <Style TargetType="Window">
+    <Setter Property="FontFamily" Value="Segoe UI" />
+    <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
+    <Setter Property="Foreground" Value="Black" />
+  </Style>
+
+  <!-- Card panel style -->
+  <Style x:Key="Card" TargetType="Border">
+    <Setter Property="Background" Value="{StaticResource CardBrush}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12" />
+    <Setter Property="Margin" Value="6" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Effect">
+      <Setter.Value>
+        <DropShadowEffect Color="#22000000" BlurRadius="8" ShadowDepth="2" />
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Button modern flat -->
+  <Style TargetType="Button">
+    <Setter Property="FontFamily" Value="Segoe UI Semibold" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="Padding" Value="14,10" />
+    <Setter Property="Margin" Value="4" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="MinWidth" Value="120" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="bd" Background="{TemplateBinding Background}"
+                  CornerRadius="12"
+                  SnapsToDevicePixels="True"
+                  BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,2"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="bd" Property="Background" Value="#FF295CCF" />
+              <Setter TargetName="bd" Property="RenderTransform">
+                <Setter.Value>
+                  <ScaleTransform ScaleX="1.01" ScaleY="1.01" />
+                </Setter.Value>
+              </Setter>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="bd" Property="Background" Value="#FF244EB4" />
+              <Setter TargetName="bd" Property="RenderTransform">
+                <Setter.Value>
+                  <ScaleTransform ScaleX="0.99" ScaleY="0.99" />
+                </Setter.Value>
+              </Setter>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="bd" Property="Opacity" Value="0.55" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Secondary button -->
+  <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="White" />
+    <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+    <Setter Property="Padding" Value="12,10" />
+    <Setter Property="MinWidth" Value="130" />
+  </Style>
+
+  <!-- Sidebar button -->
+  <Style x:Key="SidebarButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Background" Value="{StaticResource PrimaryDarkBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="MinWidth" Value="180" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="bd" Background="{TemplateBinding Background}"
+                  CornerRadius="10"
+                  Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="bd" Property="Background" Value="#FF4074E5" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="bd" Property="Background" Value="#FF315FC7" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Icon Text style for MDL2 glyphs -->
+  <Style x:Key="IconText" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0,0,8,0" />
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+
+  <!-- DataGrid modern -->
+  <Style TargetType="DataGrid">
+    <Setter Property="RowHeight" Value="28" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="CellStyle">
+      <Setter.Value>
+        <Style TargetType="DataGridCell">
+          <Setter Property="Padding" Value="6,2" />
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="RowBackground" Value="White" />
+    <Setter Property="AlternatingRowBackground" Value="#FFF7FAFC" />
+    <Setter Property="GridLinesVisibility" Value="None" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <!-- TextBox -->
+  <Style TargetType="TextBox">
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="Background" Value="White" />
+    <Setter Property="BorderBrush" Value="#FFE6E9EE" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="FontFamily" Value="Segoe UI" />
+  </Style>
+
+  <Style TargetType="DataGridColumnHeader">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="8,6" />
+  </Style>
+
+  <!-- Labels / headings -->
+  <Style TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="Segoe UI" />
+  </Style>
+
+</ResourceDictionary>

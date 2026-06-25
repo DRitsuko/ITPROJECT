@@ -1,0 +1,182 @@
+<Window x:Class="ITProjectCostCalculator.Views.ProjectEditor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:helpers="clr-namespace:ITProjectCostCalculator.Helpers"
+        xmlns:vm="clr-namespace:ITProjectCostCalculator.ViewModels"
+    mc:Ignorable="d" Closing="Window_Closing"
+        Title="Project Editor" Height="600" Width="900">
+    <Window.Resources>
+        <helpers:ResourceTypeToVisibilityConverter x:Key="ResTypeToVis" />
+
+        <Style TargetType="TextBox">
+            <Setter Property="ToolTip" Value="{Binding (Validation.Errors)[0].ErrorContent, RelativeSource={RelativeSource Self}}" />
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="ToolTip" Value="{Binding (Validation.Errors)[0].ErrorContent, RelativeSource={RelativeSource Self}}" />
+        </Style>
+    </Window.Resources>
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Редактор проекта" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+            <Grid Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <WrapPanel Grid.Row="0" Margin="0,0,0,12" ItemHeight="Auto" ItemWidth="Auto" Orientation="Horizontal" VerticalAlignment="Top">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <Label Content="Название:" VerticalAlignment="Center" />
+                        <TextBox Width="260" Margin="8,0" Text="{Binding Project.Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}" TextChanged="ProjectName_TextChanged" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <Label Content="Статус:" VerticalAlignment="Center" />
+                        <ComboBox Width="180" Margin="8,0" SelectedValue="{Binding Project.Status, UpdateSourceTrigger=PropertyChanged}">
+                            <ComboBoxItem Content="Планирование" />
+                            <ComboBoxItem Content="В работе" />
+                            <ComboBoxItem Content="Завершен" />
+                            <ComboBoxItem Content="Остановлен" />
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <Label Content="Заказчик:" VerticalAlignment="Center" />
+                        <ComboBox Width="240" Margin="8,0" ItemsSource="{Binding Customers}" DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding Project.CustomerId}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <Label Content="Налог %:" VerticalAlignment="Center" />
+                        <TextBox Width="80" Margin="8,0" Text="{Binding Project.TaxRate, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}" />
+                    </StackPanel>
+                    <Button Content="Добавить ресурс" Command="{Binding AddResourceCommand}" MinWidth="140" Margin="0,0,0,0" />
+                </WrapPanel>
+
+                <Grid Grid.Row="1" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                        <Label Content="Описание проекта:" />
+                        <TextBox Text="{Binding Project.Description, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="120" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <Label Content="Техническое задание:" />
+                        <TextBox Text="{Binding Project.TechnicalSpecification, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="120" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,12">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <Label Content="Начало:" VerticalAlignment="Center" />
+                        <DatePicker SelectedDate="{Binding Project.StartDate, UpdateSourceTrigger=PropertyChanged}" Margin="8,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                        <Label Content="Окончание:" VerticalAlignment="Center" />
+                        <DatePicker SelectedDate="{Binding Project.EndDate, UpdateSourceTrigger=PropertyChanged}" Margin="8,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <DataGrid Grid.Row="3" ItemsSource="{Binding Resources}" AutoGenerateColumns="False" CanUserAddRows="False" RowHeight="30" FontSize="13" MinHeight="260">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding ResourceName}" Width="200" />
+                        <DataGridTemplateColumn Header="Тип" Width="120">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ComboBox SelectedValuePath="Content" SelectedValue="{Binding ResourceType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                        <ComboBoxItem>Employee</ComboBoxItem>
+                                        <ComboBoxItem>Contractor</ComboBoxItem>
+                                        <ComboBoxItem>Equipment</ComboBoxItem>
+                                    </ComboBox>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Услуга" Binding="{Binding ServiceName}" Width="150" />
+                        <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity, ValidatesOnNotifyDataErrors=True, UpdateSourceTrigger=PropertyChanged}" Width="80" />
+                        <DataGridTemplateColumn Header="Исполнитель / ресурс" Width="220">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <ComboBox Visibility="{Binding ResourceType, Converter={StaticResource ResTypeToVis}, ConverterParameter=Employee}"
+                                                  ItemsSource="{Binding DataContext.Employees, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                  DisplayMemberPath="FullName" SelectedValuePath="Id" SelectedValue="{Binding ResourceId, Mode=TwoWay, ValidatesOnNotifyDataErrors=True, UpdateSourceTrigger=PropertyChanged}" />
+
+                                        <ComboBox Visibility="{Binding ResourceType, Converter={StaticResource ResTypeToVis}, ConverterParameter=Contractor}"
+                                                  ItemsSource="{Binding DataContext.Contractors, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                  DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding ResourceId, Mode=TwoWay, ValidatesOnNotifyDataErrors=True, UpdateSourceTrigger=PropertyChanged}" />
+
+                                        <ComboBox Visibility="{Binding ResourceType, Converter={StaticResource ResTypeToVis}, ConverterParameter=Equipment}"
+                                                  ItemsSource="{Binding DataContext.Equipment, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                  DisplayMemberPath="Name" SelectedValuePath="Id" SelectedValue="{Binding ResourceId, Mode=TwoWay, ValidatesOnNotifyDataErrors=True, UpdateSourceTrigger=PropertyChanged}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="Цена/ед" Binding="{Binding CostPerUnit}" Width="100" />
+                        <DataGridTextColumn Header="Маржа %" Binding="{Binding Margin}" Width="80" />
+                        <DataGridTextColumn Header="Себестоимость" Binding="{Binding BaseCost}" Width="100" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Итог" Binding="{Binding TotalCost}" Width="100" IsReadOnly="True" />
+                        <DataGridTemplateColumn Header="Операции" Width="120">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="Удалить" Command="{Binding DataContext.RemoveResourceCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Margin="4,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="0,0,16,0">
+                        <TextBlock Text="Итоги проекта:" FontWeight="Bold" />
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Себестоимость: " />
+                            <TextBlock Text="{Binding Project.BaseCost}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Стоимость с маржой: " />
+                            <TextBlock Text="{Binding Project.CostWithMargin}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Чистая прибыль: " />
+                            <TextBlock Text="{Binding Project.NetProfit}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Итог с налогом: " />
+                            <TextBlock Text="{Binding Project.FinalCost}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Button Content="Рассчитать" Command="{Binding CalculateCommand}" Width="100" Margin="0,0,8,0" />
+                    <Button Content="Сохранить" Command="{Binding SaveCommand}" Width="100" Margin="0,0,8,0" />
+                    <Button Content="Экспорт КП" Click="ExportProposal_Click" Width="110" Margin="0,0,8,0" />
+                    <Button Content="Экспорт КП PDF" Click="ExportProposalPdf_Click" Width="120" Margin="0,0,8,0" />
+                    <Button Content="Экспорт КП Word" Click="ExportProposalWord_Click" Width="130" Margin="0,0,8,0" />
+                    <Button Content="Экспорт КП Excel" Click="ExportProposalExcel_Click" Width="130" Margin="0,0,8,0" />
+                    <Button Content="Экспорт НМА" Click="ExportNma_Click" Width="110" Margin="0,0,8,0" />
+                    <Button Content="Экспорт НМА PDF" Click="ExportNmaPdf_Click" Width="120" Margin="0,0,8,0" />
+                    <Button Content="Экспорт НМА Word" Click="ExportNmaWord_Click" Width="130" Margin="0,0,8,0" />
+                    <Button Content="Экспорт НМА Excel" Click="ExportNmaExcel_Click" Width="130" Margin="0,0,8,0" />
+                    <Button Content="Закрыть" Click="Close_Click" Width="100" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

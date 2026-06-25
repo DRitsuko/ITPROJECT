@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^cd C:\\\\Users\\\\asdfg\\\\Desktop\\\\ITProjectCostCalculatorRitsuko\\\\ITProjectCostCalculator ; dotnet build$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
